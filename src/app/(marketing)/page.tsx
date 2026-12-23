@@ -1,48 +1,28 @@
 /* ============================================
    HOME PAGE
    ============================================ */
-import Hero            from '@/components/sections/home/Hero'
-import ProblemSection  from '@/components/sections/home/ProblemSection'
-import ServicesOverview from '@/components/sections/home/ServicesOverview'
-import WhyStackwork    from '@/components/sections/home/WhyStackwork'
-import CTABanner       from '@/components/sections/home/CTABanner'
-import FadeInSection   from '@/components/ui/FadeInSection'
+import type { Metadata } from 'next'
+import Hero          from '@/components/sections/home/Hero'
+import ServicePanels from '@/components/sections/home/ServicePanels'
+import Problems      from '@/components/sections/home/Problems'
+import WireframeDemo from '@/components/sections/WireframeDemo'
+import Process       from '@/components/sections/Process'
+import Closing       from '@/components/sections/Closing'
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default function HomePage() {
   return (
-    <main style={{ paddingTop: '88px' }}>
-
-      {/* Hero — no fade, immediate */}
+    <>
       <Hero />
-
-      <hr className="section-glow-line" />
-
-      {/* Problem Section */}
-      <FadeInSection>
-        <ProblemSection />
-      </FadeInSection>
-
-      <hr className="section-glow-line" />
-
-      {/* Services Overview */}
-      <FadeInSection delay={0.1}>
-        <ServicesOverview />
-      </FadeInSection>
-
-      <hr className="section-glow-line" />
-
-      {/* Why Stackwork */}
-      <FadeInSection delay={0.1}>
-        <WhyStackwork />
-      </FadeInSection>
-
-      <hr className="section-glow-line" />
-
-      {/* CTA Banner */}
-      <FadeInSection delay={0.1}>
-        <CTABanner />
-      </FadeInSection>
-
-    </main>
+      <ServicePanels />
+      <WireframeDemo />
+      <Problems />
+      <Process />
+      <Closing
+        title="Tell us what your business needs"
+        body="We reply within 24 hours, talk it through on a free call, and send you a written proposal with a fixed price."
+      />
+    </>
   )
 }

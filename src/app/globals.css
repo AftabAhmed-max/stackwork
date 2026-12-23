@@ -1,11 +1,11 @@
 /* ============================================
-   TAILWIND V4
+   PORTAL BASE STYLES
+   Loaded by the client portal only, together with
+   portal.css. The public site has its own stylesheet:
+   src/app/(marketing)/site.css
    ============================================ */
 @import "tailwindcss";
 
-/* ============================================
-   BRAND CSS VARIABLES
-   ============================================ */
 :root {
   --color-navy:     #0D1B3E;
   --color-orange:   #FF6B35;
@@ -15,7 +15,6 @@
   --color-slate:    #3A5F8A;
   --color-muted:    #888888;
 
-  /* ---- Fixed: no self-reference ---- */
   --font-heading: 'Syne', sans-serif;
   --font-body:    'DM Sans', sans-serif;
 
@@ -24,9 +23,6 @@
   --radius-ui:   8px;
 }
 
-/* ============================================
-   BASE RESET
-   ============================================ */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -35,22 +31,18 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #FF6B35 #1C1C2E;
 }
 
-/* ============================================
-   GLOBAL BODY
-   ============================================ */
 body {
-  background-color: var(--color-charcoal);
+  background: #080b14 !important;
   color: #ffffff;
   font-family: var(--font-body);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
 
-/* ============================================
-   HEADING DEFAULTS
-   ============================================ */
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
   font-weight: 700;
@@ -61,39 +53,11 @@ h2 { font-size: 36px; }
 h3 { font-size: 24px; }
 h4 { font-size: 20px; }
 
-/* ============================================
-   FOOTER RESPONSIVE
-   ============================================ */
-.footer-grid {
-  grid-template-columns: 2fr 1fr 1.5fr 1.5fr !important;
+/* Portal cards are <section>s and rely on both of these. */
+section {
+  background-color: transparent !important;
 }
 
-.footer-bottom {
-  flex-direction: row !important;
-}
-
-@media (max-width: 900px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr !important;
-  }
-}
-
-@media (max-width: 600px) {
-  .footer-grid {
-    grid-template-columns: 1fr !important;
-    padding: 0 24px 48px !important;
-  }
-  .footer-bottom {
-    flex-direction: column !important;
-    gap: 8px !important;
-    text-align: center !important;
-    padding: 20px 24px !important;
-  }
-}
-
-/* ============================================
-   HERO RESPONSIVE
-   ============================================ */
 @media (max-width: 600px) {
   section {
     padding-left: 24px !important;
@@ -101,251 +65,12 @@ h4 { font-size: 20px; }
   }
 }
 
-/* ============================================
-   TRUST BAR RESPONSIVE
-   ============================================ */
-@media (max-width: 768px) {
-  .trust-divider {
-    display: none !important;
-  }
-}
-
-/* ============================================
-   PROBLEM SECTION RESPONSIVE
-   ============================================ */
-@media (max-width: 900px) {
-  .problem-grid {
-    display: none !important;
-  }
-  .problem-accordion {
-    display: flex !important;
-  }
-}
-
-
-/* ============================================
-   CUSTOM SCROLLBAR
-   ============================================ */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #FF6B35 #1C1C2E;
-}
-
-html::-webkit-scrollbar {
-  width: 6px;
-}
-
-html::-webkit-scrollbar-track {
-  background: #1C1C2E;
-}
-
-html::-webkit-scrollbar-thumb {
-  background:    #FF6B35;
-  border-radius: 3px;
-}
-
-html::-webkit-scrollbar-thumb:hover {
-  background: #e55a28;
-}
-
-/* ============================================
-   PLEXUS GLOBAL BACKGROUND
-   Make section backgrounds semi-transparent
-   ============================================ */
-body {
-  background: #080b14 !important;
-}
-
-/* All sections transparent over plexus */
-section {
-  background-color: transparent !important;
-}
-
-/* Section content readability overlay */
-.section-overlay {
-  position: relative;
-}
-
-.section-overlay::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(8, 11, 20, 0.55);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.section-overlay > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* ============================================
-   ANIMATED CARD BACKGROUND
-   ============================================ */
-.card-animated {
-  position: relative;
-  overflow: hidden;
-}
-
-.card-animated::before {
-  content: '';
-  position: absolute;
-  inset: -50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(255,107,53,0.03) 60deg,
-    rgba(0,212,255,0.04) 120deg,
-    transparent 180deg,
-    rgba(139,92,246,0.03) 240deg,
-    transparent 360deg
-  );
-  animation: cardSpin 8s linear infinite;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.card-animated > * {
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes cardSpin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-/* ============================================
-   CTA BUTTON PULSE + SHIMMER ANIMATION
-   ============================================ */
-.cta-pulse {
-  position: relative;
-  overflow: hidden !important;
-  transform: translateZ(0);
-  animation: ctaPulse 2s ease-in-out infinite;
-}
-
-.cta-pulse::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,0.2),
-    transparent
-  );
-  animation: ctaShimmer 2.5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes ctaPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(255,107,53,0.7); transform: scale(1); }
-  50%  { box-shadow: 0 0 0 10px rgba(255,107,53,0); transform: scale(1.03); }
-  100% { box-shadow: 0 0 0 0 rgba(255,107,53,0); transform: scale(1); }
-}
-
-@keyframes ctaShimmer {
-  0%   { left: -100%; }
-  50%  { left: 150%;  }
-  100% { left: 150%;  }
-}
-
-/* ============================================
-   SECTION DIVIDERS
-   ============================================ */
-
-
-/* Glowing horizontal line between sections */
-.section-glow-line {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(255,107,53,0.15) 20%,
-    rgba(0,212,255,0.3) 50%,
-    rgba(139,92,246,0.15) 80%,
-    transparent
-  );
-  margin: 0;
-  padding: 0;
-  border: none;
-  display: block;
-}
-
-/* ============================================
-   NAVBAR ACTIVE LINK GLOW
-   ============================================ */
-.nav-active {
-  color: #FF6B35 !important;
-  border-bottom: 2px solid #FF6B35 !important;
-  text-shadow: 0 0 12px rgba(255,107,53,0.6);
-  filter: drop-shadow(0 0 4px rgba(255,107,53,0.4));
-}
-
-/* ============================================
-   SECTION LABEL UPGRADE
-   ============================================ */
-.section-label {
-  display:          inline-flex !important;
-  align-items:      center;
-  gap:              8px;
-  background:       rgba(255,107,53,0.08);
-  border:           1px solid rgba(255,107,53,0.2);
-  border-radius:    100px;
-  padding:          6px 18px !important;
-  margin-bottom:    20px !important;
-  letter-spacing:   2.5px;
-  font-size:        13px !important;
-}
-
-.section-label::before {
-  display: none;
-}
-
-/* ============================================
-   CTA BUTTON HOVER POP
-   ============================================ */
-.cta-pulse:hover {
-  transform:    scale(1.07) !important;
-  box-shadow:   0 8px 30px rgba(255,107,53,0.4) !important;
-  transition:   transform 0.8s ease, box-shadow 0.8s ease !important;
-}
-
-.cta-pulse:active {
-  transform:    scale(0.97) !important;
-  transition:   transform 0.1s ease !important;
-}
-
-/* ============================================
-   PREVENT HORIZONTAL OVERFLOW
-   ============================================ */
 html, body {
   overflow-x: hidden;
   max-width: 100vw;
 }
 
-/* ============================================
-   SECONDARY BUTTON HOVER
-   ============================================ */
-.btn-secondary {
-  transition: all 0.2s ease !important;
-}
-
-.btn-secondary:hover {
-  border-color:     rgba(255,255,255,0.4) !important;
-  background-color: rgba(255,255,255,0.05) !important;
-  transform:        scale(1.04) !important;
-}
-
-/* ============================================
-   MOBILE CARD SCROLLER
-   ============================================ */
-.mobile-card-scroller::-webkit-scrollbar {
-  display: none;
-}
+html::-webkit-scrollbar             { width: 6px; }
+html::-webkit-scrollbar-track       { background: #1C1C2E; }
+html::-webkit-scrollbar-thumb       { background: #FF6B35; border-radius: 3px; }
+html::-webkit-scrollbar-thumb:hover { background: #e55a28; }

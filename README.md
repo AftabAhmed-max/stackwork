@@ -1,50 +1,29 @@
-# Stackwork — Digital Solutions
+# Stackwork
 
-> Web design, app development, analytics and more for businesses across India and the Gulf.
+Public website and secure client portal for Stackwork, live at [stackworkhq.com](https://stackworkhq.com).
 
-🌐 **Live Site:** [stackwork-beta.vercel.app](https://stackwork-beta.vercel.app/)
+## Where things are
 
----
-
-## About
-
-Stackwork is a full service digital agency portfolio website built to showcase services including web development, mobile apps, data analytics, business setup, and maintenance retainer plans. The website targets small and medium businesses across India and Gulf countries.
-
----
-
-## Pages
-
-- **Home** — Hero, pain points, services overview, why choose us
-- **Services** — Full breakdown of all six service pillars
-- **About** — Agency story and values
-- **Contact** — Inquiry form and contact details
-
----
-
-## Tech Stack
-
-| Technology | Purpose |
+| What | Where |
 |---|---|
-| Next.js 14 | Framework |
-| Tailwind CSS v4 | Styling |
-| Framer Motion | Animations |
-| Netlify | Deployment |
+| Services, projects, FAQ, contact details | `src/content/site.ts` |
+| Public pages | `src/app/(marketing)` |
+| Public site styles | `src/app/(marketing)/site.css` |
+| Client portal | `src/app/(portal)` and `src/app/api/portal` |
+| Project screenshots | `public/images/projects` |
+| Database schema and policies | `supabase_setup.sql` |
 
----
+To add a project or change a service, edit `src/content/site.ts`. Every page, the contact form and the search-engine data update from it.
 
-## Running Locally
+## Run it
 
 ```bash
-git clone https://github.com/AftabAhmed-max/stackwork.git
-cd stackwork
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
+Copy `.env.local.example` to `.env.local` and fill in the values. The same variables must be set in Vercel.
 
----
+## Stack
 
-## Built By
-
-**Aftab Ahmed** — [Stackwork](https://stackwork.netlify.app/)
+Next.js 16, React 19, TypeScript, Supabase (portal), EmailJS (contact form), Google Analytics 4, Vercel.

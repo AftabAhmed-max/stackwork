@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Hide the scrollbar when embedded in the Stackwork demo; scrolling still works. */
+  html.embedded{scrollbar-width:none}
+  html.embedded::-webkit-scrollbar{display:none}
   :root{
     --charcoal:#2b2724;
     --ink:#3d3833;
@@ -240,6 +243,7 @@
     .contact-info{padding:32px 24px;}
   }
 </style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('embedded')</script>
 </head>
 <body>
 

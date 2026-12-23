@@ -56,8 +56,8 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
   'manifest-src': ["'self'"],
 }
 
-function buildCsp(): string {
-  return Object.entries(CSP_DIRECTIVES)
+function buildCsp(directives = CSP_DIRECTIVES): string {
+  return Object.entries(directives)
     .map(([directive, sources]) => `${directive} ${sources.join(' ')}`)
     .join('; ')
 }
@@ -75,3 +75,21 @@ export const SECURITY_HEADERS: SecurityHeader[] = [
   { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ]
+
+/* ---- Sample deliverables (/samples/*) ----
+   The wireframe is embedded on our own pages, so it must be frameable
+   by this origin (and only this origin). It also loads Google Fonts
+   and a Google Maps embed. Everything else matches the main suite. */
+const SAMPLE_CSP: Record<string, string[]> = {
+  ...CSP_DIRECTIVES,
+  'frame-ancestors': ["'self'"],
+  'style-src': [...CSP_DIRECTIVES['style-src'], 'https://fonts.googleapis.com'],
+  'font-src': [...CSP_DIRECTIVES['font-src'], 'https://fonts.gstatic.com'],
+  'frame-src': ["'self'", 'https://www.google.com'],
+}
+
+export const SAMPLE_HEADERS: SecurityHeader[] = SECURITY_HEADERS.map((h) => {
+  if (h.key === 'Content-Security-Policy') return { ...h, value: buildCsp(SAMPLE_CSP) }
+  if (h.key === 'X-Frame-Options') return { ...h, value: 'SAMEORIGIN' }
+  return h
+})

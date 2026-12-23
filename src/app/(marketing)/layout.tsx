@@ -1,22 +1,18 @@
 /* ============================================
    MARKETING ROOT LAYOUT
-   Wraps the public marketing site (/, /about,
-   /services, /contact). This is one of TWO root
-   layouts — the portal at /portal has its own
-   root layout with NO marketing chrome.
-   Loads fonts, sets metadata, renders the
-   PlexusBackground + Navbar + Footer.
+   Wraps the public site (/, /services, /about,
+   /contact). The portal at /portal has its own
+   root layout and shares none of this.
    ============================================ */
 import type { Metadata, Viewport } from 'next'
 import { Syne, DM_Sans } from 'next/font/google'
-import '../globals.css'
+import { GoogleAnalytics } from '@next/third-parties/google'
+import './site.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
-import { GoogleAnalytics } from '@next/third-parties/google'
+import JsonLd from '@/components/ui/JsonLd'
+import { SERVICES, SITE } from '@/content/site'
 
-import PlexusBackground from '@/components/ui/PlexusBackground'
-
-/* ---- Font Definitions ---- */
 const syne = Syne({
   subsets: ['latin'],
   weight: ['700'],
@@ -31,33 +27,50 @@ const dmSans = DM_Sans({
   display: 'swap',
 })
 
-/* ---- Site Metadata ---- */
 export const metadata: Metadata = {
-  title: 'Stackwork — Digital Solutions',
-  description: 'Web design, app development, analytics and more for businesses across India and the Gulf.',
-  icons: {
-    icon: '/favicon.svg',
+  metadataBase: new URL(SITE.url),
+  title: {
+    default:  'Stackwork: websites, stores and booking systems for small businesses',
+    template: '%s | Stackwork',
   },
+  description: SITE.description,
+  icons:       { icon: '/favicon.svg' },
+  openGraph:   { type: 'website', siteName: SITE.name, locale: 'en_IN' },
+  twitter:     { card: 'summary_large_image' },
 }
 
-/* ---- Viewport — fixes real mobile rendering ---- */
 export const viewport: Viewport = {
   width:        'device-width',
   initialScale: 1,
+  themeColor:   '#0D1B3E',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+const business = {
+  '@context':  'https://schema.org',
+  '@type':     'ProfessionalService',
+  name:        SITE.name,
+  url:         SITE.url,
+  description: SITE.description,
+  email:       SITE.email,
+  telephone:   SITE.phone.replace(/\s/g, ''),
+  address:     { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
+  areaServed:  SITE.regions,
+  sameAs:      [SITE.instagram],
+  makesOffer:  SERVICES.map((s) => ({
+    '@type':     'Offer',
+    itemOffered: { '@type': 'Service', name: s.title, description: s.summary },
+  })),
+}
+
+export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${syne.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${syne.variable} ${dmSans.variable}`} data-scroll-behavior="smooth">
       <body>
-        <PlexusBackground />
+        <a className="skip-link" href="#main">Skip to content</a>
         <Navbar />
-        {children}
+        <main id="main">{children}</main>
         <Footer />
+        <JsonLd data={business} />
         <GoogleAnalytics gaId="G-ENQGC2VQ0V" />
       </body>
     </html>
