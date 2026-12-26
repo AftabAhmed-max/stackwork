@@ -311,17 +311,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
   --bar: 52px;
   --gap: 8px;
   display: grid;
+  container-type: inline-size;
+  /* Room for the bars above the open one, so the height never changes while they move. */
+  padding-bottom: calc(3 * (var(--bar) + var(--gap)));
 }
 .stack-layer {
   grid-area: 1 / 1;
   align-self: start;
   z-index: var(--pos);
-  margin-top: calc(var(--pos) * (var(--bar) + var(--gap)));
+  transform: translateY(calc(var(--pos) * (var(--bar) + var(--gap))));
   margin-left: calc(var(--pos) * var(--step));
   margin-right: calc(var(--pos) * var(--step) / 2);
   border-radius: var(--radius);
   overflow: hidden;
-  transition: margin 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: margin 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .stack-bar {
   display: flex;
@@ -351,7 +354,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .stack-body > div { min-height: 0; overflow: hidden; visibility: hidden; }
 .stack-layer[data-pos='3'] .stack-body > div { visibility: visible; }
 
-.stack-shot { position: relative; aspect-ratio: 16 / 9.4; background: var(--paper); }
+.stack-shot { position: relative; height: calc((100cqw - 4.5 * var(--step)) * 0.5875); background: var(--paper); }
 .stack-shot img { object-fit: cover; }
 .stack-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px 16px; }
 .stack-foot strong { display: block; font-weight: 500; line-height: 1.3; }

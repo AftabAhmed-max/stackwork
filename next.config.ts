@@ -3,9 +3,8 @@ import { SAMPLE_HEADERS, SECURITY_HEADERS } from './src/lib/security-headers'
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: [
-    '192.168.0.113',
-    '192.168.0.102',
-    '192.168.0.110',
+    // Any device on the home Wi-Fi. Only affects `npm run dev`, never the live site.
+    '192.168.*.*',
     'nodical-frowstily-jacques.ngrok-free.dev',
   ],
   // Fewer build workers on a local PC, so builds don't run out of memory.
