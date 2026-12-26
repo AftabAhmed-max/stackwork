@@ -14,7 +14,7 @@ import { SERVICES } from '@/content/site'
 /* Back to front. The last one is open. */
 const START = SERVICES.map((s) => s.slug).reverse()
 
-const SETTLE = 90   // ms the mouse must be nearly still on a bar
+const SETTLE = 120  // ms the mouse must be nearly still on a bar
 const LINGER = 300  // ms on one bar that count as interest, even while moving
 
 export default function HeroStack() {
@@ -62,7 +62,7 @@ export default function HeroStack() {
      just moved in. Ignore that click. */
   const onClick = (e: MouseEvent, slug: string) => {
     cancel()
-    if (e.detail > 0 && used.current && e.timeStamp - used.current.at < 700) return
+    if (e.detail > 0 && used.current && e.timeStamp - used.current.at < 1000) return
     bringForward(slug)
   }
 
