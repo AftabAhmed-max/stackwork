@@ -13,8 +13,8 @@ export default function Footer() {
           <div>
             <Link href="/" className="logo" aria-label="Stackwork home"><Logo /></Link>
             <p>
-              Digital solutions for small businesses and startups in India and the Gulf.
-              No in-house tech team needed.
+              Websites, online stores, booking systems and business portals. Designed, built
+              and tested by one developer, from first call to launch.
             </p>
           </div>
 
@@ -43,6 +43,7 @@ export default function Footer() {
               <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
               <li><a href={whatsappLink()} target="_blank" rel="noreferrer">WhatsApp {SITE.phone}</a></li>
               <li><a href={SITE.instagram} target="_blank" rel="noreferrer">Instagram</a></li>
+              <li><a href={SITE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
             </ul>
           </div>
         </div>

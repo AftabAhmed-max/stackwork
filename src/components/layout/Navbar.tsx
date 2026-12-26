@@ -1,15 +1,17 @@
 /* ============================================
    NAVBAR
-   One list of links: a row on desktop, a full
-   panel on mobile (site.css handles the switch).
+   One list of links: a plain row on desktop. On
+   mobile the logo's three bars are the menu button,
+   and the links open as one big version of that logo,
+   with the founder character below.
    ============================================ */
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
 import Logo from '@/components/ui/Logo'
+import FounderCharacter from '@/components/sections/about/FounderCharacter'
 
 const links = [
   { label: 'Home',     href: '/' },
@@ -21,7 +23,16 @@ const links = [
 export default function Navbar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  const close = () => setOpen(false)
+  /* The character stays a moment longer, so he leaves with the panel. */
+  const [guest, setGuest] = useState(false)
+  const close  = () => setOpen(false)
+  const toggle = () => { if (!open) setGuest(true); setOpen(!open) }
+
+  useEffect(() => {
+    if (open || !guest) return
+    const timer = setTimeout(() => setGuest(false), 500)
+    return () => clearTimeout(timer)
+  }, [open, guest])
 
   /* While the mobile panel is open: Escape closes it, page can't scroll. */
   useEffect(() => {
@@ -52,25 +63,37 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="site-nav"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((v) => !v)}
+          onClick={toggle}
         >
-          {open ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
+          <i /><i /><i />
         </button>
 
         <nav id="site-nav" className="nav-links" data-open={open} aria-label="Main">
-          {links.map((link) => (
+          {links.map((link, i) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? 'page' : undefined}
               onClick={close}
+              style={{ '--i': i } as CSSProperties}
             >
               {link.label}
+              {pathname === link.href && <small aria-hidden="true">You’re here</small>}
             </Link>
           ))}
-          <Link href="/contact" className="btn btn-primary" onClick={close}>
-            Get a free quote
-          </Link>
+          <div className="nav-end">
+            {guest && (
+              <div className="nav-guest" aria-hidden="true">
+                <FounderCharacter />
+              </div>
+            )}
+            <div>
+              <p className="nav-say" aria-hidden="true">Got a project in mind?</p>
+              <Link href="/contact" className="btn btn-primary" onClick={close}>
+                Get a free quote
+              </Link>
+            </div>
+          </div>
         </nav>
       </div>
     </header>

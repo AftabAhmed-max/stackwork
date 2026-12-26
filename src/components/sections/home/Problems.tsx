@@ -13,7 +13,7 @@ const n = (value: number) => ({ '--n': value }) as CSSProperties
 const pairs: { problem: string; answer: string; scene: ReactNode }[] = [
   {
     problem: 'No developer, no designer, no time to chase freelancers',
-    answer:  'One team takes it from first call to launch, so you are not coordinating between vendors.',
+    answer:  'One person takes it from first call to launch, so you are not coordinating between vendors.',
     scene: (
       <div className="scene gather" aria-hidden="true">
         {['Design', 'Development', 'Hosting', 'Support'].map((label, i) => (

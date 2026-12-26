@@ -53,9 +53,9 @@ const business = {
   description: SITE.description,
   email:       SITE.email,
   telephone:   SITE.phone.replace(/\s/g, ''),
-  address:     { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
+  address:     { '@type': 'PostalAddress', addressCountry: 'KW' },
   areaServed:  SITE.regions,
-  sameAs:      [SITE.instagram],
+  sameAs:      [SITE.instagram, SITE.linkedin],
   makesOffer:  SERVICES.map((s) => ({
     '@type':     'Offer',
     itemOffered: { '@type': 'Service', name: s.title, description: s.summary },

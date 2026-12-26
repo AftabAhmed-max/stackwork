@@ -10,12 +10,13 @@ export const SITE = {
   name:        'Stackwork',
   url:         'https://stackworkhq.com',
   email:       'stackworkhq@gmail.com',
-  phone:       '+91 99058 00700',
-  whatsapp:    '919905800700',
+  phone:       '+965 9691 2218',
+  whatsapp:    '96596912218',
   instagram:   'https://instagram.com/stackwork.digital',
-  city:        'Mumbai, India',
-  regions:     ['India', 'UAE', 'Qatar', 'Bahrain', 'Kuwait', 'Saudi Arabia'],
-  description: 'Websites, online stores, booking systems and business portals for small businesses in India and the Gulf. Fixed quotes, a free clickable wireframe, and full code ownership.',
+  linkedin:    'https://www.linkedin.com/in/aftabahmed-dev',
+  location:    'Kuwait',
+  regions:     ['Kuwait', 'UAE', 'India'],
+  description: 'Websites, online stores, booking systems and business portals for small businesses in Kuwait, the UAE and India. Fixed quotes, a free clickable wireframe, and full code ownership.',
 } as const
 
 /** WhatsApp link, optionally with the first message already typed. */
@@ -271,7 +272,7 @@ export const FAQ = [
     a: 'Fixed projects include 30 days of post-launch support. After that, you can ask for changes and maintenance whenever you need them, and you pay only for the time used.',
   },
   {
-    q: 'Do you work with businesses outside India?',
-    a: 'Yes. We work with clients across India, the UAE, Qatar, Bahrain, Kuwait and Saudi Arabia.',
+    q: 'Which countries do you work in?',
+    a: 'We work with businesses in Kuwait, the UAE and India.',
   },
 ]

@@ -13,8 +13,8 @@ export default function Hero() {
           <h1>Get the website. Skip the tech team.</h1>
           <p className="lede" style={{ color: 'var(--on-navy)' }}>
             Stackwork builds websites, online stores, booking systems and business portals for
-            small businesses in India and the Gulf. You see a free clickable wireframe first,
-            and you own the code at the end.
+            small businesses in Kuwait, the UAE and India. You see a free clickable wireframe
+            first, and you own the code at the end.
           </p>
           <div className="actions">
             <Link href="/contact" className="btn btn-primary">Get a free quote</Link>
