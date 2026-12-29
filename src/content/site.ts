@@ -30,7 +30,9 @@ export type Project = {
   kind:      string
   summary:   string
   url:       string
-  image:     string
+  /** A screenshot. Leave out for apps with an animated preview
+      (components/ui/ProjectPreview.tsx). */
+  image?:    string
   /** Which part of the screenshot stays visible when cropped. */
   position?: string
 }
@@ -41,8 +43,8 @@ export type Service = {
   /** Short name for tight spaces: hero bars, page navigation. */
   short:     string
   summary:   string
-  idealFor:  string
-  includes:  string[]
+  /** Three or four short promises in plain words. No technical terms. */
+  points:    string[]
   /** The first project shows in the home hero, the second in the
       home service panels. All three show on the services page. */
   projects:  Project[]
@@ -53,20 +55,12 @@ export const SERVICES: Service[] = [
     slug:      'websites',
     title:     'Websites & Landing Pages',
     short:     'Websites',
-    summary:   'A professional site that loads fast, works on every phone, and that you can update yourself.',
-    idealFor:  'Lawyers, restaurants, property agents, clinics, coaches and portfolios. Any business that needs a professional presence without payments or user logins.',
-    includes: [
-      'Custom Next.js build, fully mobile responsive',
-      'Content writing',
-      'Content management in Sanity or a custom dashboard, whichever is easier to operate',
-      'Free clickable wireframe before we build',
-      'Basic on-page SEO: meta tags, sitemap and clean structure',
-      'Contact form with email integration',
-      'Up to 5 AI-generated images',
-      'Two revision rounds',
-      'Loom walkthrough on delivery',
-      '30 days of free bug fixes',
-      'Full source code ownership after payment',
+    summary:   'A professional site that opens fast, looks right on every phone, and is easy to update yourself.',
+    points: [
+      'See a free preview before we build anything',
+      'We write the words for you',
+      '30 days of free fixes after launch',
+      'Once it’s paid for, it’s fully yours',
     ],
     projects: [
       {
@@ -96,26 +90,18 @@ export const SERVICES: Service[] = [
     slug:      'ecommerce',
     title:     'E-commerce Stores',
     short:     'Online stores',
-    summary:   'A store with cart, secure checkout and an admin dashboard. Payments go straight to your own Razorpay account.',
-    idealFor:  'Any business selling products online: boutiques, supermarkets, specialty stores and supplement brands.',
-    includes: [
-      'Built on Next.js and Supabase',
-      'Full product catalogue with cart and secure checkout',
-      'Razorpay payments into your own account',
-      'Admin dashboard to manage orders',
-      'Product management in Sanity or a custom dashboard, whichever is easier',
-      'Order confirmation emails',
-      'Free clickable wireframe before we build',
-      'Three revision rounds',
-      'Loom walkthrough on delivery',
-      '30 days of free bug fixes',
-      'Full source code and database ownership after payment',
+    summary:   'A shop that stays open day and night. Customers order and pay online, and you see it all in one place.',
+    points: [
+      'See a free preview before we build anything',
+      'Online payments set up for your country',
+      'You add products and see every order yourself',
+      '30 days of free fixes after launch',
     ],
     projects: [
       {
         name:    'Cozy Crochets',
         kind:    'Handmade crochet store',
-        summary: 'Catalogue, cart, Razorpay checkout and order emails.',
+        summary: 'Catalogue, cart, online checkout and order emails.',
         url:     'https://cozycrochets.site',
         image:   '/images/projects/cozycrochets.png',
       },
@@ -124,14 +110,12 @@ export const SERVICES: Service[] = [
         kind:    'Online supermarket',
         summary: 'Grocery catalogue, checkout and order tracking.',
         url:     'https://daily-basket-pi.vercel.app',
-        image:   '/images/projects/daily-basket.png',
       },
       {
         name:    'StoreOps',
         kind:    'Store back office',
         summary: 'Inventory, orders, analytics and staff management.',
         url:     'https://storeops-rho.vercel.app',
-        image:   '/images/projects/storeops.png',
       },
     ],
   },
@@ -140,19 +124,11 @@ export const SERVICES: Service[] = [
     title:     'Booking & Appointment Systems',
     short:     'Booking systems',
     summary:   'Customers pick a slot and book it themselves. You approve or reject from a calendar, and nothing gets double-booked.',
-    idealFor:  'Salons, clinics, restaurants and gyms. Any business where customers reserve time or a slot.',
-    includes: [
-      'Built on Next.js and Supabase',
-      'Customer accounts: register, login and password reset',
-      'Availability by slot, with double-booking prevention',
-      'Admin calendar to approve or reject bookings',
-      'Booking confirmation and reminder emails',
-      'Razorpay where payments are needed',
-      'Free clickable wireframe before we build',
-      'Three revision rounds',
-      'Loom walkthrough on delivery',
-      '30 days of free bug fixes',
-      'Full source code and database ownership after payment',
+    points: [
+      'See a free preview before we build anything',
+      'Two customers can never book the same slot',
+      'Customers get a confirmation and a reminder',
+      '30 days of free fixes after launch',
     ],
     projects: [
       {
@@ -182,18 +158,12 @@ export const SERVICES: Service[] = [
     slug:      'business-systems',
     title:     'Business Systems & Portals',
     short:     'Business portals',
-    summary:   'A CRM, client portal or internal tool shaped around how your team already works.',
-    idealFor:  'Businesses that need a CRM, a client portal where each user sees only their own data, or a custom internal tool.',
-    includes: [
-      'Built on Next.js and Supabase',
-      'Logins with role-based access',
-      'Custom dashboards built around your workflow',
-      'CRM, client portal or internal business tool',
-      'Real-time data and live status tracking',
-      'Free clickable wireframe before we build',
-      'Three revision rounds',
-      'Loom walkthrough on delivery',
-      'Full documentation and source code ownership after payment',
+    summary:   'One place for your customers, your team and your daily work, instead of scattered sheets and chats.',
+    points: [
+      'See a free preview before we build anything',
+      'Built around how your team already works',
+      'Each person sees only what they should',
+      '30 days of free fixes after launch',
     ],
     projects: [
       {
@@ -201,24 +171,18 @@ export const SERVICES: Service[] = [
         kind:     'Sales CRM',
         summary:  'Pipeline tracking, multi-role access and a sales dashboard.',
         url:      'https://dealwise-beta.vercel.app/',
-        image:    '/images/projects/dealwise.png',
-        position: 'top left',
       },
       {
         name:     'PeopleDesk',
         kind:     'HR self-service portal',
         summary:  'Employee data and requests, with access set by role.',
         url:      'https://peopledesk.vercel.app/',
-        image:    '/images/projects/peopledesk.png',
-        position: 'top left',
       },
       {
         name:     'InsightIQ',
         kind:     'Business intelligence dashboard',
         summary:  'AI-assisted insights, dashboards and reporting.',
         url:      'https://insightiq-jet.vercel.app/',
-        image:    '/images/projects/insightiq.png',
-        position: 'top left',
       },
     ],
   },
@@ -232,47 +196,15 @@ export const PROCESS = [
   { title: 'Launch',    body: 'We go live, record a walkthrough for you, and stay available for support.' },
 ]
 
-export const WAYS_TO_WORK = [
-  {
-    title:  'Start with a free call',
-    body:   'We talk through what you need and how it would work, then send a written proposal.',
-    points: ['Honest advice on scope', 'A proposal made for your business', 'No obligation to proceed'],
-  },
-  {
-    title:  'Fixed project',
-    body:   'A defined scope, timeline and set of deliverables, all agreed in writing. Most work happens this way.',
-    points: ['Everything agreed up front', 'Defined milestones', 'Full handover on completion', '30-day post-launch support'],
-  },
-  {
-    title:  'Ongoing changes',
-    body:   'For changes, fixes or maintenance outside the scope of a project.',
-    points: ['No retainer', 'Pay only for the time used', 'Available on request'],
-  },
-]
-
+/* What clients really worry about, answered the way Aftab would in a chat. */
 export const FAQ = [
-  {
-    q: 'How much will my project cost?',
-    a: 'It depends on what you need, so we don’t quote before we understand it. After a free discovery call you get a written proposal with one fixed quote for your exact scope, and you decide from there.',
-  },
-  {
-    q: 'Who owns the website when it is finished?',
-    a: 'You do. Once payment is complete the full source code is yours, and for stores and booking systems the database is too.',
-  },
-  {
-    q: 'What is the free wireframe?',
-    a: 'A clickable preview of your site’s structure and flow. You open it in a browser, click through it and tell us what to change before we start building.',
-  },
-  {
-    q: 'Can I update the site myself?',
-    a: 'Yes. Websites and stores come with content management, either in Sanity or a custom dashboard, whichever is easier for you. You also get a recorded walkthrough on delivery.',
-  },
-  {
-    q: 'What happens if something breaks after launch?',
-    a: 'Fixed projects include 30 days of post-launch support. After that, you can ask for changes and maintenance whenever you need them, and you pay only for the time used.',
-  },
-  {
-    q: 'Which countries do you work in?',
-    a: 'We work with businesses in Kuwait, the UAE and India.',
-  },
+  { q: 'How much will it cost?', a: 'It depends on what you need, so I won’t guess. Tell me about your business and you get a written proposal with one fixed price. No surprises later.' },
+  { q: 'How long will it take?', a: 'A simple website is much quicker than a booking system. Your proposal has a clear timeline in it, and you see that before you agree to anything.' },
+  { q: 'What if I don’t like the design?', a: 'You see a free preview first. Click through it and tell me what to change. Nothing gets built until you’re happy with it.' },
+  { q: 'I’m not good with computers. Can I manage it?', a: 'Yes. You change text, pictures and products on one simple page. I also record a video that shows you exactly how, so you can watch it again anytime.' },
+  { q: 'What do you need from me to start?', a: 'Your logo and photos if you have them, and a few words about what you do. Don’t have them yet? Start anyway and we’ll sort it out together.' },
+  { q: 'Will I have to pay you every month?', a: 'No, there’s no monthly contract with us. Your web address and a few services have their own small fees, and I’ll tell you about those before you decide.' },
+  { q: 'Is it really mine at the end?', a: 'Completely. Once it’s paid for, the website and everything in it belong to you. You are never locked in with us.' },
+  { q: 'What if something breaks after launch?', a: 'Message me. For the first 30 days, fixes are free. After that you only pay for the time a change takes.' },
+  { q: 'I already have a website. Can you help?', a: 'Yes. Send me the link and I’ll tell you honestly if it needs a few fixes or a fresh start.' },
 ]

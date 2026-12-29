@@ -7,8 +7,8 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
+import ProjectPreview from '@/components/ui/ProjectPreview'
 import { SERVICES } from '@/content/site'
 
 export default function ServicePanels() {
@@ -35,13 +35,7 @@ export default function ServicePanels() {
               >
                 <div className="panel-shot">
                   <div>
-                    <Image
-                      src={project.image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 700px) 92vw, 640px"
-                      style={{ objectPosition: project.position ?? 'top' }}
-                    />
+                    <ProjectPreview project={project} sizes="(max-width: 700px) 92vw, 640px" />
                   </div>
                 </div>
                 <div className="panel-text">

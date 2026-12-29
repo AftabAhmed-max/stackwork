@@ -8,7 +8,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react'
-import Image from 'next/image'
+import ProjectPreview from '@/components/ui/ProjectPreview'
 import { SERVICES } from '@/content/site'
 
 /* Back to front. The last one is open. */
@@ -95,13 +95,11 @@ export default function HeroStack() {
             <div id={`stack-${service.slug}`} className="stack-body">
               <div>
                 <div className="stack-shot">
-                  <Image
-                    src={project.image}
+                  <ProjectPreview
+                    project={project}
                     alt={`${project.name}: ${project.kind.toLowerCase()} built by Stackwork`}
-                    fill
                     preload={service.slug === 'websites'}
                     sizes="(max-width: 960px) 92vw, 600px"
-                    style={{ objectPosition: project.position ?? 'top' }}
                   />
                 </div>
                 <div className="stack-foot">
